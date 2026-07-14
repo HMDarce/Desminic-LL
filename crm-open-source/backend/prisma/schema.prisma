@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -57,6 +57,7 @@ model FormSubmission {
   userId    Int
   user      User     @relation(fields: [userId], references: [id])
   status    String   @default("draft")
+  answers   String?
   createdAt DateTime @default(now())
 }
 
@@ -94,6 +95,19 @@ model FoodConfirmation {
   user       User          @relation(fields: [userId], references: [id])
   notes      String?
   createdAt  DateTime      @default(now())
+}
+
+model Vehicle {
+  id        Int      @id @default(autoincrement())
+  no        Int?
+  employee  String?
+  position  String?
+  area      String?
+  type      String?
+  plate     String   @unique
+  usage     String?
+  company   String?
+  createdAt DateTime @default(now())
 }
 
 model Radio {

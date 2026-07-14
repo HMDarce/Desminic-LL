@@ -8,10 +8,29 @@ Instalación:
 cd backend
 npm install
 cp .env.example .env
-# editar .env
-npm run migrate
-npm run seed
+# editar .env si es necesario (DATABASE_URL, JWT_SECRET)
+
+# Opción A: usar Docker Compose (recomendado para Postgres local)
+Desde la raíz del proyecto:
+
+```bash
+docker-compose up -d
+cd backend
+npm install
+npm run db:setup
 npm run dev
+```
+
+# Opción B: usar una base Postgres externa y ejecutar migraciones
+
+```bash
+cd backend
+npm install
+cp .env.example .env
+# ajustar DATABASE_URL en .env
+npm run db:setup
+npm run dev
+```
 ```
 
 Endpoints:

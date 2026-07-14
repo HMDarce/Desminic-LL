@@ -8,6 +8,8 @@ import foodRoutes from './foodRoutes.js';
 import formRoutes from './formRoutes.js';
 import notificationRoutes from './notificationRoutes.js';
 import settingsRoutes from './settingsRoutes.js';
+import dashboardRoutes from './dashboardRoutes.js';
+import vehicleRoutes from './vehicleRoutes.js';
 
 const router = express.Router();
 
@@ -20,5 +22,7 @@ router.use('/food', foodRoutes);
 router.use('/forms', formRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/settings', settingsRoutes);
+router.use('/dashboard', dashboardRoutes);
+router.use('/vehicles', vehicleRoutes);
 
 export default router;

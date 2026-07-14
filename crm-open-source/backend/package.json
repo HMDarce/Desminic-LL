@@ -7,8 +7,11 @@
     "dev": "nodemon --watch src --exec node src/server.js",
     "start": "node src/server.js",
     "prisma": "prisma",
+    "prisma:generate": "prisma generate",
     "migrate": "prisma migrate dev --name init",
-    "seed": "node prisma/seed.js"
+    "db:seed": "node prisma/seed.js",
+    "db:setup": "npm run prisma:generate && npm run migrate && npm run db:seed",
+    "build": "npx prisma generate && npx prisma db push && node prisma/seed.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.0",

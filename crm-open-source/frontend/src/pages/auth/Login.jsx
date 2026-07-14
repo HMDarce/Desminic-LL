@@ -2,19 +2,21 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import api from '../../services/api'
+import { useAuth } from '../../context/AuthContext'
 
 export default function Login(){
   const { register, handleSubmit } = useForm()
   const navigate = useNavigate()
+  const { login } = useAuth()
 
   const onSubmit = async (data) => {
     try {
       const response = await api.post('/auth/login', data)
-      localStorage.setItem('crm_token', response.data.token)
+      login(response.data.token, response.data.user)
       navigate('/')
     } catch (err) {
       console.error(err)
-      alert('Error al iniciar sesión')
+      alert(err.response?.data?.error || 'Error al iniciar sesión')
     }
   }
 
